@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emre präsentiert</title>
+<meta name="description" content="Emre präsentiert: das Flex Q Quiz und das Spiel Rift Brüder. Wähle, was du spielen willst.">
+<meta name="theme-color" content="#0b0812">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0812;--ink:#f4eef8;--mute:#a99db8;--gold:#ffcf4a;--red:#e8333a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.4 "Pixelify Sans",monospace;overflow-x:clip;min-height:100vh;
+ background-image:radial-gradient(70% 45% at 50% 0%,#4a1630 0%,transparent 70%),radial-gradient(1px 1px at 20% 30%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 70% 60%,#fff4 50%,transparent 51%);background-size:auto,140px 140px,190px 190px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:560px;margin:0 auto;padding:clamp(40px,9vw,70px) 16px 40px;text-align:center}
+.pre{font:700 clamp(14px,4vw,18px) Silkscreen,monospace;letter-spacing:.4em;color:var(--mute)}
+h1{margin:6px 0 0;font:700 clamp(58px,19vw,112px)/.9 Silkscreen,monospace;color:var(--gold);text-shadow:0 5px 0 #a8420a,0 10px 0 #000,0 0 40px #ff8a3c55;animation:bob 3s ease-in-out infinite}
+h1 small{display:block;font-size:.4em;color:#fff;text-shadow:0 4px 0 #c3121f,0 8px 0 #000;margin-top:10px;letter-spacing:.08em}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.crew{display:flex;justify-content:center;gap:6px;margin:28px 0 6px;flex-wrap:wrap}
+.crew canvas{width:44px;image-rendering:pixelated;border:2px solid #000;border-radius:4px;box-shadow:0 0 0 2px #3a2a4a}
+.crew canvas.em{width:62px;box-shadow:0 0 0 3px var(--gold),0 0 20px #ffcf4a88}
+.ask{font:700 14px Silkscreen,monospace;margin:26px 0 14px}
+.cards{display:grid;gap:16px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:14px;border-radius:10px;text-decoration:none;color:#fff;border:4px solid #fff;box-shadow:0 0 0 3px #000,6px 7px 0 3px #000;transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translate(-2px,-3px);outline:none}
+.card:focus-visible{box-shadow:0 0 0 3px #000,0 0 0 7px var(--gold),6px 7px 0 7px #000}
+.card.q{background:linear-gradient(180deg,#2b47c7,#101e6b)}
+.card.g{background:linear-gradient(180deg,#6a1a2a,#1e0a12)}
+.card .ic{width:96px;height:96px;border-radius:8px;border:3px solid #000;display:grid;place-items:center;font:700 34px Silkscreen,monospace;image-rendering:pixelated;overflow:hidden}
+.card.q .ic{background:#0a1240;color:var(--gold)}
+.card.g .ic{background:#1a0a10}
+.card .ic canvas{width:100%;height:100%;image-rendering:pixelated}
+.card h2{margin:0;font:700 clamp(20px,6vw,28px)/1.05 Silkscreen,monospace;color:var(--gold);text-shadow:3px 3px 0 #000}
+.card p{margin:6px 0 0;font-size:16px;line-height:1.25;color:#e6dff0}
+.card .tag{display:inline-block;margin-top:8px;font:700 11px Silkscreen,monospace;background:#000;padding:3px 8px;border-radius:3px}
+.card.q .tag{color:#55e07a}.card.g .tag{color:#ff8a8a}
+.foot{margin-top:30px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<main class="app">
+  <h1>EMRE<small>PRÄSENTIERT</small></h1>
+  <div class="crew" id="crew"></div>
+  <div class="ask">WAS WILLST DU SPIELEN?</div>
+  <div class="cards">
+    <a class="card q" href="quiz.html"><span class="ic">?!</span><span><h2>FLEX Q QUIZ</h2><p>5 Fragen über Emre und ein spielbares Finale. Bist du würdig?</p><span class="tag">QUIZ · 6 KÄMPFER</span></span></a>
+    <a class="card g" href="game.html"><span class="ic"><canvas id="gIc" width="16" height="18"></canvas></span><span><h2>RIFT BRÜDER</h2><p>Kämpfe mit Emre gegen Herbert Hosenlos, Look at my Laser, Crucea und Danny.</p><span class="tag">ACTION · 7 KÄMPFER · 4 BOSSE</span></span></a>
+  </div>
+  <div class="foot">Mit Herakles, Ares, Adonis, Seelengrab, Sirius, Cr1me und Corrusin.</div>
+</main>
+<script>
+{
+const CH={"herakles":{"id":"pisx","name":"PISXALTEY","cls":"DER SCHARFE","stats":{"STR":7,"STYLE":9,"PÜNKTL":6},"desc":"Wie Murat, nur das Gesicht wie gemeißelt.","bg":"#5a2440","pal":{"h":"#2a1d18","H":"#4a352b","s":"#d9a07a","S":"#b07a56","k":"#1b1016","m":"#6e2a2a","w":"#f4efe6","c":"#2d3e5e","b":"#3a2a22","B":"#4b372c"},"map":["......hhhh......","....hhHhhhhh....","...hhhhhhhhhh...","...hHhhhhhhhh...","...hssssssssh...","...ssssssssss...","...sbbssssbbs...","...swkssswkss...","...SssssssssS...","....SssSSssS....","....BssssssB....","....BmwwwwmB....",".....BBBBBB.....","......BBBB......","......SSSS......","..cccccSSccccc..",".cccccccccccccc.",".cccccccccccccc."]},"ares":{"id":"erik","name":"ERIK","cls":"ARES, HADES’ RECHTE HAND","stats":{"STR":6,"STYLE":8,"PÜNKTL":7},"desc":"Orange Locken, orangener Kinnbart. Unverwechselbar.","bg":"#2e5a3a","pal":{"h":"#d9692a","H":"#f39a4a","b":"#c85a22","s":"#f1c7a8","S":"#d6a383","k":"#1b1016","w":"#f4efe6","m":"#9a4a40","c":"#8d8d8d"},"map":["................","....hHhhHhhH....","...hhhHhhhHhh...","..hHhhhhhHhhhh..","...hhHhhhhhHh...","...hssssssssh...","...sbbssssbbs...","...swkssswkss...","...ssssssssss...","....sssSSsss....","....sbbbbbbs....","....ssmmmmss....",".....sbbbbs.....","......bbbb......","......SSSS......","..cccccSSccccc..",".cccccccccccccc.",".cccccccccccccc."]},"emre":{"name":"EMRE","bg":"#6b1f2a","pal":{"h":"#141010","s":"#dcaa86","S":"#be8e6c","b":"#1a1412","k":"#1b1016","w":"#f4efe6","m":"#9a5a52","c":"#141414","y":"#cfcfcf"},"map":["................","....hhhhhhhh....","...hhhhhhhhhh...","...hhhhhhhhhh...","...hhhhhhhhhh...","...hsssssssshh..","...sbbbssbbbs...","...swkssswkss...","...ssssssssss...","....sssSSsss....","....sbbbbbbs....","....ssmmmmss....","....sbbbbbbs....",".....bbbbbb.....","......SSSS......","..ccccySSycccc..",".cccccyyyyccccc.",".cccccccccccccc."]},"adonis":{"pal":{"h":"#15100e","s":"#c48a62","S":"#9a6644","b":"#1c1410","k":"#1b1016","w":"#f4efe6","m":"#6e3a32"},"map":["................","....hhhhhhhh....","...hhhhhhhhhh...","...hhhhhhhhhh...","...ssssssssss...","...sbbbssbbbs...","...swkssswkss...","...ssssssssss...","....sssSSsss....","...bbssssssbb...","...bbbmmmmbbb...","....bbbbbbbb....",".....bbbbbb.....",".....SSSSSS.....","SSssssssssssssSS","SsssssSSSSsssssS","ssssSssssssSssss","sss.ssSSSSss.sss"]},"seelengrab":{"pal":{"h":"#1e1614","s":"#f0c7ad","S":"#d6a88c","b":"#2a1d17","k":"#1b1016","w":"#f4efe6","m":"#b06a60","r":"#8a4a2a","j":"#16161e","W":"#f2f2f2"},"map":["................","....hhhhhhh.....","...hhhhhhhhhh...","...hhhhhhhhhh...","...hssssssssh...","...ssssssssss...","...sbbssssbbs...","...swkssswkss...","...ssssssssss...","....sssSSsss....","...rssssssssr...","...rrrmmmmrrr...","...rrrrrrrrrr...","....rrrrrrrr....","....jWSSSSWj....","..jjjWWSSWWjjj..",".jjjjWWWWWWjjjj.",".jjjjjWWWWjjjjj."]},"sirius":{"pal":{"h":"#1a1a22","s":"#e4b4a0","S":"#c89480","b":"#241a18","g":"#3a2018","k":"#1b1016","w":"#f4efe6","B":"#6a5048","m":"#5a1e1e","W":"#eeeeee","j":"#1a1f2a"},"map":["................","....hhhhhhhh....","...hhhhhhhhhh...","...hhhhhshhhh...","...hsssssssssh..","...sbbssssbbs...","..sggggssggggs..","..sgwkgssgwkgs..","..sggggssggggs..","...ssssSSssss...","...BssssssssB...","...BBmmmmmmBB...","....BBmmmmBB....",".....BBBBBB.....","....jWSSSSWj....","..jjjWWSSWWjjj..",".jjjjWWWWWWjjjj.",".jjjjjWWWWjjjjj."]},"crime":{"pal":{"h":"#6a4a32","H":"#8f6a4a","s":"#f2cdb5","S":"#d8ad94","b":"#5a3e2a","k":"#121212","w":"#f4efe6","m":"#b5706a","W":"#d9dcd6"},"map":["................",".....hhhhhhh....","...hhHHhhhhhh...","..hhhhhhHhhhhh..","..hhsssssshhh...","...hssssssssh...","...sbbssssbbs...","...swkssswkss...","...ssssssssss...","...SsssSSsssS...","....ssssssss....","....ssmmmmss....",".....SssssS.....","......SSSS......","......SSSS......","..WWWkkkkkkWWW..",".WWWWkkkkkkWWWW.",".WWWWkkWWkkWWWW."]},"corrusin":{"pal":{"h":"#5a4a3a","s":"#e8bfa0","S":"#cfa080","b":"#4a3628","B":"#7a5a40","k":"#1b1016","w":"#f4efe6","m":"#a06058","j":"#1a1a22","c":"#6a4a30","y":"#cfcfcf"},"map":["................","....hhhhhhhh....","...hhhhhhhhhh...","...ssssssssss...","...ssssssssss...","...sbbssssbbs...","...swkssswkss...","...ssssssssss...","....sssSSsss....","...BssssssssB...","...BBsmmmmsBB...","...BBBBBBBBBB...","....BBBBBBBB....",".....BBBBBB.....","....jcSSSScj....","..jjjcSyySjjjj..",".jjjjjcyycjjjjj.",".jjjjjjjjjjjjjj."]},"herbert":{"pal":{"h":"#8a5a2a","H":"#b07a3a","s":"#f0c8a8","S":"#d8a888","p":"#ff8aa8","b":"#6a3a1a","k":"#1b1016","w":"#fff","m":"#a04050"},"map":["................","....HhHhHhHh....","...hHhHhHhHhh...","...hssssssssh...","...ssssssssss...","...sbbssssbbs...","...swkssswkss...","...spssssssps...","....sssSSsss....","...sbbbbbbbbs...","....swwwwwws....",".....smmmms.....","......ssss......","......SSSS......"]},"crucea":{"pal":{"h":"#3a2218","s":"#e8b898","S":"#cc9a7a","p":"#e88a8a","b":"#2a1810","k":"#1b1016","w":"#f4efe6","m":"#a0303a"},"map":["................","....hhhhhhhh....","...hhhhhhhhhh...","..hhhhhhhhhhhh..","..hhsssssssshh..","..hsbbssssbbsh..","..hswksssswksh..","..hssssssssssh..","..hssssSSssssh..","..hspsssssspsh..","..hhssmmmmsshh..","..hhhsmmmmshhh..","..hhhhhsshhhhh..","..hhhhhSShhhhh.."]},"danny":{"pal":{"h":"#6a4a2a","k":"#111","K":"#3a6a8a","s":"#f0c8a8","S":"#d8a888","b":"#5a3a1a","w":"#fff","m":"#8a4040"},"map":["....h.h..h.h....","...hhhhhhhhhh...","..hhhhhhhhhhhh..","...kKKkkkkKKk...","...ssssssssss...","...sbbssssbbs...","...swkssswkss...","...ssssssssss...","....sssSSsss....","....ssssssss....","....ssmmmmws....",".....sssbss.....","......ssss......","......SSSS......"]}};
+function draw(cv,F,bg){const x=cv.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,16,18);F.map.forEach((r,y)=>[...r].forEach((c,i)=>{const f=F.pal[c];if(f){x.fillStyle=f;x.fillRect(i,y,1,1)}}))}
+const list=[['herakles','#3a2a3a'],['ares','#2e5a3a'],['adonis','#1e2a5a'],['emre','#6b1f2a'],['seelengrab','#2a2a3a'],['sirius','#3b4a2a'],['crime','#4a3a2a'],['corrusin','#3a2a24']];
+const crew=document.getElementById('crew');
+list.forEach(([k,bg])=>{const c=document.createElement('canvas');c.width=16;c.height=18;if(k==='emre')c.className='em';draw(c,CH[k],bg);c.setAttribute('aria-label',k);crew.appendChild(c)});
+draw(document.getElementById('gIc'),CH.emre,'#1a0a10');
+}
+</script>
+</body>
+</html>
